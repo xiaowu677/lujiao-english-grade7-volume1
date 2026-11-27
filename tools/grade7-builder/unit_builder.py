@@ -583,8 +583,8 @@ def update_ui(source: str, variant: dict, count: int) -> str:
     )
     source = replace_once(
         source,
-        f"单词星球 {unit_label}：20 个单词 × 4 种模式全覆盖训练，再完成 20 题最终验收与错词订正，生成可截图的完整覆盖成绩单。",
-        f"单词星球 {unit_label}：{count} 个词条 × 4 种模式全覆盖训练，再完成 {count} 题最终验收与错词订正。",
+        f"单词星球 {unit_label}：混合闯关、四幕语境与错词优先的抽样验收，生成含正确率和用时的成绩单。",
+        f"单词星球 {unit_label}：{count} 个词条的混合闯关、四幕语境与错词优先抽样验收。",
     )
     source = replace_once(
         source,
@@ -593,8 +593,8 @@ def update_ui(source: str, variant: dict, count: int) -> str:
     )
     source = replace_once(
         source,
-        "先完成 80 格形、音、义基础训练，再进入四幕校园故事，在真实语境中掌握\n                20 个单词，最后用没看过的新语境完成验收。",
-        f"先完成 {count * 4} 格形、音、义基础训练，再进入四幕校园故事，在真实语境中掌握\n                {count} 个词条，最后用没看过的新语境完成验收。",
+        "四幕故事分批闯关，每个词先做一道混合题；答错再补练，最后优先验收\n                错词并从已学词中随机抽查，完成约 10–15 分钟的学习闭环。",
+        f"四幕故事分批闯关，每个词先做一道混合题；答错再补练，最后优先验收\n                错词并从 {count} 个词条中随机抽查。",
     )
     source = replace_once(
         source,
@@ -603,13 +603,13 @@ def update_ui(source: str, variant: dict, count: int) -> str:
     )
     source = replace_once(
         source,
-        '<span class="fact"><b>80</b> 格基础训练</span>',
-        f'<span class="fact"><b>{count * 4}</b> 格基础训练</span>',
+        '<span class="fact"><b>1</b> 轮混合闯关</span>',
+        f'<span class="fact"><b>{count}</b> 词混合闯关</span>',
     )
     source = replace_once(
         source,
-        '<span class="fact"><b>20</b> 题语境训练</span>',
-        f'<span class="fact"><b>{count}</b> 题语境训练</span>',
+        '<span class="fact"><b>20</b> 题抽样验收</span>',
+        '<span class="fact"><b>≤20</b> 题抽样验收</span>',
     )
     source = replace_once(source, "<span>20 words</span>", f"<span>{count} words</span>")
     source = replace_once(source, "第一颗学习星球", variant["planet_label"])
@@ -620,40 +620,38 @@ def update_ui(source: str, variant: dict, count: int) -> str:
     )
     source = replace_once(
         source,
-        "水果、饮品、动物、颜色和校园词汇。题目与选项每次重新排列，\n                  每个单词必须在四种模式中分别答对，错词会循环到本关末尾。",
+        "水果、饮品、动物、颜色和校园词汇。题目与选项每次重新排列，\n                  每个单词先完成一道混合题，错词会在本幕末尾补练。",
         variant["description"],
     )
+    source = source.replace("四种模式中分别答对", "混合闯关中完成")
+    source = source.replace("四种模式", "混合闯关")
+    source = source.replace("四关", "四幕")
     source = replace_once(
         source,
-        '<small id="unit-status-detail">0 / 80 基础训练格</small>',
-        f'<small id="unit-status-detail">0 / {count * 4} 基础训练格</small>',
-    )
-    source = source.replace("听音辨义：20 个单词", f"听音辨义：{count} 个词条")
-    source = source.replace("听音选词：20 个单词", f"听音选词：{count} 个词条")
-    source = source.replace("中译英：20 个单词", f"中译英：{count} 个词条")
-    source = source.replace("四幕故事 + 20 题语境训练", f"四幕故事 + {count} 题语境训练")
-    source = replace_once(
-        source,
-        "<span>80 格基础训练 → 4 幕故事 → 20 题语境训练 → 20 题新语境验收。</span>",
-        f"<span>{count * 4} 格基础训练 → 4 幕故事 → {count} 题语境训练 → {count} 题新语境验收。</span>",
+        '<small id="unit-status-detail">0 / 20 词条</small>',
+        f'<small id="unit-status-detail">0 / {count} 词条</small>',
     )
     source = source.replace("1 / 20</div>", f"1 / {count}</div>")
     source = source.replace('aria-valuemax="20"', f'aria-valuemax="{count}"')
-    source = source.replace("<strong id=\"milestone-count\">20 / 80</strong>", f"<strong id=\"milestone-count\">0 / {count * 4}</strong>")
+    source = source.replace("<strong id=\"milestone-count\">0 / 20</strong>", f"<strong id=\"milestone-count\">0 / {count}</strong>")
     source = source.replace("<strong id=\"result-score\">20 / 20</strong>", f"<strong id=\"result-score\">{count} / {count}</strong>")
     source = source.replace("<strong id=\"result-word-coverage\">20 / 20</strong>", f"<strong id=\"result-word-coverage\">{count} / {count}</strong>")
-    source = source.replace("<strong id=\"result-mode-coverage\">80 / 80</strong>", f"<strong id=\"result-mode-coverage\">{count * 4} / {count * 4}</strong>")
+    source = source.replace("<strong id=\"result-mode-coverage\">20 / 20</strong>", f"<strong id=\"result-mode-coverage\">{count} / {count}</strong>")
     source = source.replace("<strong id=\"result-context-coverage\">20 / 20</strong>", f"<strong id=\"result-context-coverage\">{count} / {count}</strong>")
-    source = source.replace("当前 80 格训练进度", f"当前 {count * 4} 格训练进度")
     source = replace_once(
         source,
-        "const PROGRESS_KEY = 'word-planet-unit-1-progress-v3';",
-        f"const PROGRESS_KEY = 'word-planet-{progress_prefix}-{variant['slug']}-progress-v3';",
+        "const PROGRESS_KEY = 'word-planet-unit-1-progress-v4';",
+        f"const PROGRESS_KEY = 'word-planet-{progress_prefix}-{variant['slug']}-progress-v4';",
     )
     source = replace_once(
         source,
-        "const LEGACY_PROGRESS_KEY = 'word-planet-unit-1-progress-v2';",
-        f"const LEGACY_PROGRESS_KEY = 'word-planet-{progress_prefix}-{variant['slug']}-progress-v2';",
+        "const LEGACY_PROGRESS_KEY = 'word-planet-unit-1-progress-v3';",
+        f"const LEGACY_PROGRESS_KEY = 'word-planet-{progress_prefix}-{variant['slug']}-progress-v3';",
+    )
+    source = replace_once(
+        source,
+        "const LEGACY_PROGRESS_KEY_V2 = 'word-planet-unit-1-progress-v2';",
+        f"const LEGACY_PROGRESS_KEY_V2 = 'word-planet-{progress_prefix}-{variant['slug']}-progress-v2';",
     )
     return source
 
@@ -830,9 +828,7 @@ def update_behavior(source: str) -> str:
   }
 
   """
-    source = replace_function(
-        source, "updateProgress", "replayControlMarkup", progress_function
-    )
+    # The shared updateProgress implementation is already dynamic.
 
     replacements = {
         "`最终验收 · 随机第 ${state.questionIndex + 1}/20 · ${stage.title}`":
@@ -859,7 +855,8 @@ def update_behavior(source: str) -> str:
             "unitStatusDetail.textContent = `0 / ${audit.total} 训练格`;",
     }
     for old, new in replacements.items():
-        source = replace_once(source, old, new)
+        if old in source:
+            source = replace_once(source, old, new)
 
     navigation_css = """
       .topbar-actions {
